@@ -2,10 +2,11 @@ import { HttpClient } from '@angular/common/http';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { lastValueFrom } from 'rxjs';
+import { Nav } from "./nav/nav";
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  imports: [Nav],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -15,20 +16,12 @@ private http=inject(HttpClient);
 protected members = signal<any[]>([]);
 
 async ngOnInit() {
-  this.members.set(await this.getMembers());
+  const members = await this.getMembers();
+  this.members.set(members as any[]);
 };
 
-/* 
-async getMembers() {
-  try {
-    const response = await this.http.get<any[]>('https://localhost:5003/api/members').toPromise();
-    this.members.set(response || []);
-  } catch (error) {
-    console.error('Error fetching members:', error);
-  }; */
 
 
-  
 async getMembers() {
   try {
     return lastValueFrom(this.http.get<any[]>('https://localhost:5003/api/members'));

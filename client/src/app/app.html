@@ -1,21 +1,6 @@
 <app-nav></app-nav>
 
-<div class="card bg-base-100 shadow-xl mb-4" style="margin-top: 65px;">
-  <div class="card-body">
-<h3 class="text-3xl text-blue-500 font-extrabold">{{title}}!!!</h3>
+<div class="container-fluid" style="margin-top: 100px;">
 
-<ul class="list">
-  @for (member of members(); track member.id) {
-    <li class="list-row items-center">
-      <img src="/user.png" alt="User avatar" class="w-10 h-10 rounded-full mr-4"/>
-      <div>
-        {{member.displayName}} 
-      </div>
-    </li>
-  }
-</ul>
-  </div>
- 
-</div>  
-
-
+  <router-outlet></router-outlet>
+</div>

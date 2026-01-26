@@ -37,7 +37,8 @@ namespace API.Controllers
             return new UserDTO
             {
                 Email = user.Email,
-                Token = tokenService.CreateToken(user)
+                Token = tokenService.CreateToken(user),
+                DisplayName = user.DisplayName
             };
         }
 
@@ -64,7 +65,8 @@ namespace API.Controllers
             return new UserDTO
             {
                 Email = user.Email,
-                Token = tokenService.CreateToken(user)
+                Token = tokenService.CreateToken(user),
+                DisplayName = user.DisplayName
             };
         }
 

@@ -1,0 +1,42 @@
+<div class="home-container mt-5">
+
+    @if(!registerMode()){
+    <div style="text-align: center;">
+
+        <h1>Find your match</h1>
+        <p class="lead">Come on in to view your matches... all you need to do is sign up!</p>
+        <div class="text-center">
+            <button class="btn btn-primary btn-lg me-2" (click)="register()">Register</button>
+            <button class="btn btn-info btn-lg me-2">Learn more</button>
+        </div>
+    </div>
+
+    <!--   <div class="card-body">
+    <h3 class="text-3xl text-blue-500 font-extrabold">{{title}}!!!</h3>
+
+    <ul class="list">
+      @for (member of members(); track member.id) {
+      <li class="list-row items-center">
+        <img src="/user.png" alt="User avatar" class="w-10 h-10 rounded-full mr-4" />
+        <div>
+          {{member.displayName}}
+        </div>
+      </li>
+      }
+    </ul>
+  </div> -->
+
+    }
+    @else {
+    <div class="container">
+        <div class="row justify-content-center"><!-- Add your content here -->
+<!--             <div class="col-4">
+                <app-register [membersFromHomeComponent]="members()"
+                (cancelRegister)="cancelRegisterMode($event)"></app-register>
+            </div> -->
+        </div>
+    </div>
+    }
+
+
+</div>

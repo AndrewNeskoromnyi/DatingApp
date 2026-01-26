@@ -1,0 +1,32 @@
+<div class="container col-4">
+
+<form #registerForm="ngForm" (ngSubmit)="register()" autocomplete="off">
+    <h2 class="text-center text-primary">Sign Up</h2>
+    <hr>
+    <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="text" class="form-control" id="email" [(ngModel)]="model.email" name="email" required>
+    </div>
+    <div class="mb-3">
+        <label for="displayName" class="form-label">Display Name</label>
+        <input type="text" class="form-control" id="displayName" [(ngModel)]="model.displayName" name="displayName" required>
+    </div>
+
+<!--     <div class="mb-3">
+        <label for="fav" class="form-label">Who is your favourite member?</label>
+        <select class="form-select" [(ngModel)]="model.displayName" name="fav">
+            @for (member of membersFromHomeComponent(); track $index){
+            <option [value]="member.displayName">{{member.displayName}}</option>
+            }
+
+        </select>
+    </div> -->
+
+    <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" id="password" [(ngModel)]="model.password" name="password" required>
+    </div>
+    <button type="submit" class="btn btn-success">Register</button>
+    <button type="button" class="btn btn-default" (click)="cancel()">Cancel</button>
+</form>
+</div>
